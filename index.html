@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NodeWatch — Sovereign Digital Evidence &amp; Chain-of-Custody Platform</title>
+    <meta
+      name="description"
+      content="Enterprise digital evidence management, forensic integrity validation, and Hyperledger Fabric chain-of-custody engineered for Police, Forensic Labs, and Courts under BSA Section 63."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: '#EEF2F7',
+                100: '#DCE6F0',
+                200: '#B9CCE0',
+                300: '#8FAFCC',
+                400: '#5C89AF',
+                500: '#2F6494',
+                600: '#1B4B78',
+                700: '#123B6B',
+                800: '#0E2F58',
+                900: '#0B2545',
+                950: '#071A32',
+              },
+              saffron: {
+                50: '#FDF1E6',
+                100: '#FBE0C4',
+                200: '#F6C088',
+                300: '#F1A055',
+                400: '#EC8A2E',
+                500: '#E8720C',
+                600: '#C25F09',
+                700: '#9C4C08',
+                800: '#753906',
+                900: '#4F2704',
+              },
+              ashoka: {
+                50: '#E7F3ED',
+                100: '#C7E4D6',
+                400: '#2E9E63',
+                500: '#1D6F42',
+                600: '#175A35',
+                700: '#124529',
+              },
+              paper: {
+                50: '#F7F8FA',
+                100: '#EFF1F5',
+              },
+              ink: {
+                900: '#10161F',
+                700: '#333B46',
+                500: '#5B6672',
+                300: '#98A1AC',
+              },
+              line: {
+                200: '#E4E8EE',
+                300: '#D2D8E0',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['"Noto Serif"', 'Georgia', 'serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            boxShadow: {
+              card: '0 1px 3px rgba(11, 37, 69, 0.08), 0 1px 2px rgba(11, 37, 69, 0.04)',
+              elevated: '0 20px 50px -12px rgba(7, 26, 50, 0.35)',
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-paper-50 text-ink-900 antialiased selection:bg-saffron-200 selection:text-navy-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
