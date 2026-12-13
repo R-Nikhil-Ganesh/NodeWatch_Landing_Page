@@ -1,27 +1,30 @@
-import { useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroCustodySimulator } from './components/HeroCustodySimulator';
-import { ConsortiumExplorer } from './components/ConsortiumExplorer';
-import { ArchitectureSection } from './components/ArchitectureSection';
-import { ComplianceSection } from './components/ComplianceSection';
+import { Hero } from './components/Hero';
+import { Problem } from './components/Problem';
+import { HowItWorks } from './components/HowItWorks';
+import { Product } from './components/Product';
+import { TrustNetwork } from './components/TrustNetwork';
+import { LocalAI } from './components/LocalAI';
+import { Roadmap } from './components/Roadmap';
+import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
-import { BriefingModal } from './components/BriefingModal';
 
 export function App() {
-  const [briefingOpen, setBriefingOpen] = useState(false);
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar onOpenBriefing={() => setBriefingOpen(true)} />
-      <main className="flex-1">
-        <HeroCustodySimulator onOpenBriefing={() => setBriefingOpen(true)} />
-        <ConsortiumExplorer />
-        <ArchitectureSection />
-        <ComplianceSection />
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Problem />
+        <HowItWorks />
+        <Product />
+        <TrustNetwork />
+        <LocalAI />
+        <Roadmap />
+        <Contact />
       </main>
-      <Footer onOpenBriefing={() => setBriefingOpen(true)} />
-      <BriefingModal open={briefingOpen} onClose={() => setBriefingOpen(false)} />
-    </div>
+      <Footer />
+    </>
   );
 }
 

@@ -1,110 +1,98 @@
-import { ShieldCheck, ArrowRight, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { LogoMark } from './Logo';
+import { usePageScroll } from '../lib/hooks';
 
-interface NavbarProps {
-  onOpenBriefing: () => void;
-}
+const LINKS = [
+  { label: 'Why it matters', href: '#problem' },
+  { label: 'How it works', href: '#how' },
+  { label: 'Product', href: '#product' },
+  { label: 'Trust model', href: '#trust' },
+  { label: 'Roadmap', href: '#roadmap' },
+];
 
-export function Navbar({ onOpenBriefing }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const navLinks = [
-    { label: 'Consortium', href: '#consortium' },
-    { label: 'Architecture', href: '#architecture' },
-    { label: 'BSA Section 63', href: '#compliance' },
-    { label: 'Security', href: '#security' },
-  ];
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { progress, scrolled } = usePageScroll();
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Main Navigation */}
-      <nav className="bg-navy-900/95 backdrop-blur-md border-b border-navy-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-saffron-500 to-saffron-600 flex items-center justify-center shadow-md shadow-saffron-500/20 group-hover:scale-105 transition-transform">
-              <ShieldCheck className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-xl tracking-tight text-white">
-                  NodeWatch
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-navy-800 text-saffron-300 border border-navy-700">
-                  GovTech
-                </span>
-              </div>
-              <p className="text-[10px] text-navy-300 tracking-wider uppercase -mt-0.5">
-                Digital Evidence Chain of Custody
-              </p>
-            </div>
-          </a>
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 border-b ${
+        scrolled || open
+          ? 'bg-navy-950/90 backdrop-blur-md border-navy-800'
+          : 'bg-transparent border-transparent'
+      }`}
+    >
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary">
+        <a href="#top" className="flex items-center gap-2.5 group" aria-label="NodeWatch home">
+          <LogoMark className="w-8 h-8 transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105" />
+          <span className="font-serif font-semibold text-xl tracking-tight text-white">NodeWatch</span>
+        </a>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-navy-200 hover:text-white transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-8">
+          {LINKS.map((l) => (
             <a
-              href="#simulator"
-              className="text-sm font-medium text-navy-200 hover:text-white px-3 py-2 rounded-md transition-colors"
+              key={l.href}
+              href={l.href}
+              className="relative text-sm font-medium text-navy-200 hover:text-white transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-saffron-400 after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
-              Live Ledger
+              {l.label}
             </a>
-            <button
-              onClick={onOpenBriefing}
-              className="inline-flex items-center gap-2 bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold px-4 py-2 rounded-md shadow-sm transition-all cursor-pointer"
-            >
-              Request Briefing
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden text-navy-200 hover:text-white p-2 cursor-pointer"
-            aria-label="Toggle navigation"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          ))}
         </div>
 
-        {/* Mobile Dropdown */}
-        {mobileOpen && (
-          <div className="md:hidden bg-navy-900 border-t border-navy-800 px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="group hidden sm:inline-flex items-center gap-2 rounded-lg bg-saffron-500 hover:bg-saffron-400 text-navy-950 text-sm font-semibold px-4 py-2.5 transition-colors"
+          >
+            Partner with us
+            <ArrowRight className="w-4 h-4 arrow-nudge" />
+          </a>
+          <button
+            className="lg:hidden p-2 text-white rounded-md"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="mobile-menu"
+        className={`lg:hidden grid transition-[grid-template-rows] duration-500 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-4 pb-5 pt-1 flex flex-col">
+            {LINKS.map((l) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block text-sm font-medium text-navy-100 hover:text-white py-1.5"
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="py-3 text-base font-medium text-navy-100 border-b border-navy-800"
               >
-                {link.label}
+                {l.label}
               </a>
             ))}
-            <button
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenBriefing();
-              }}
-              className="w-full inline-flex items-center justify-center gap-2 bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold px-4 py-2.5 rounded-md cursor-pointer"
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex justify-center items-center gap-2 rounded-lg bg-saffron-500 text-navy-950 font-semibold px-4 py-3"
             >
-              Request Official Briefing
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              Partner with us <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
-        )}
-      </nav>
+        </div>
+      </div>
+
+      <div
+        className="absolute bottom-[-1px] left-0 h-[2px] w-full origin-left bg-saffron-500"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
     </header>
   );
 }
